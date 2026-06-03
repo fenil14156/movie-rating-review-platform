@@ -1,0 +1,316 @@
+SOFTWARE REQUIREMENTS SPECIFICATION
+Movie Rating & Review Platform
+Version 1.0  |  MERN Stack Full-Stack Application
+
+1. Introduction
+1.1 Purpose
+This Software Requirements Specification (SRS) defines the complete functional and non-functional requirements for a Movie Rating & Review Platform — a full-stack MERN web application built by a single developer. It serves as the authoritative reference throughout design, development, and testing.
+
+1.2 Scope
+The platform enables users to browse movies (sourced from the TMDB API), rate and review them, maintain a personal watchlist, and receive basic genre-based recommendations. The scope is intentionally realistic for a solo developer and excludes real-time features, payment systems, and microservices.
+
+1.3 Definitions
+
+1.4 Assumptions & Constraints
+A single developer builds, tests, and deploys the entire application.
+TMDB API free tier is used; no API cost budget required.
+No real-time features (WebSockets, push notifications) are in scope.
+No payment gateway or subscription model is required.
+Deployment target is a single VPS or cloud platform (e.g., Render, Railway, Vercel + Atlas).
+Browser support: latest two versions of Chrome, Firefox, Safari.
+
+2. User Roles & Permissions
+
+
+3. User Stories
+3.1 Authentication
+As a visitor, I want to register with my name, email, and password so that I can access personalised features.
+As a registered user, I want to log in with email and password so that my session is restored securely.
+As a logged-in user, I want to log out so that my session is invalidated on the client.
+As a logged-in user, I want to update my display name and avatar URL so that my profile reflects accurate information.
+As a logged-in user, I want to change my password so that I can maintain account security.
+
+3.2 Movie Browsing & Search
+As a guest, I want to see trending, top-rated, and latest movies on the homepage so that I can discover content without logging in.
+As a guest, I want to search for a movie by title so that I can quickly find what I am looking for.
+As a guest, I want to filter results by genre, minimum rating, and release year so that I can narrow down discoveries.
+As a guest, I want to sort results by popularity, rating, or release date so that I can control the order of results.
+As a guest, I want to click a movie to see its full details page so that I can read the overview, see the cast, and watch the trailer.
+
+3.3 Rating
+As a registered user, I want to give a movie 1–5 stars so that I can record my opinion.
+As a registered user, I want to update my existing rating so that I can revise my opinion.
+As a registered user, I want to delete my rating so that it no longer influences the average.
+As any user, I want to see the current average star rating on every movie card and detail page so that I know the community consensus.
+
+3.4 Reviews
+As a registered user, I want to write a titled text review for a movie so that I can share detailed thoughts.
+As a registered user, I want to edit my own review so that I can correct or update what I wrote.
+As a registered user, I want to delete my own review so that I can remove content I no longer stand behind.
+As any user, I want to see all reviews for a movie sorted by most recent so that I can read community opinions.
+As a registered user, I want to like a review so that I can signal it was helpful.
+
+3.5 Watchlist
+As a registered user, I want to add a movie to my watchlist so that I can track what I plan to watch.
+As a registered user, I want to categorise each watchlist entry as Want to Watch, Watching, or Watched so that my list is organised.
+As a registered user, I want to update the status of a watchlist entry so that it reflects my current progress.
+As a registered user, I want to remove a movie from my watchlist so that I can keep it tidy.
+
+3.6 Recommendations
+As a registered user, I want to see a personalised recommendation section so that I discover movies aligned with my taste.
+As a registered user, I want recommendations to reflect the genres I rate highest so that suggestions are meaningful.
+
+3.7 Admin
+As an admin, I want to view a dashboard summary (total users, reviews, ratings) so that I have a health overview of the platform.
+As an admin, I want to delete any review so that I can remove inappropriate content.
+As an admin, I want to ban a user account so that bad actors cannot continue using the platform.
+
+4. Functional Requirements
+4.1 Authentication Module
+FR-AUTH-01 — Registration
+System accepts name (2–50 chars), email (valid format, unique), password (min 8 chars, 1 uppercase, 1 digit).
+Password is hashed with bcrypt (salt rounds ≥ 10) before persistence.
+On success, system returns a signed JWT and 201 status.
+Duplicate email returns 409 with a descriptive error message.
+
+FR-AUTH-02 — Login
+System validates email/password against stored hash.
+On success, returns signed JWT (expiry: 7 days) and user profile payload.
+Invalid credentials return 401; account does not indicate which field is wrong.
+
+FR-AUTH-03 — Profile Update
+Authenticated user can update name and avatar URL.
+Password change requires current password confirmation before accepting new password.
+
+4.2 Movie Module
+FR-MOVIE-01 — Homepage Sections
+Homepage loads four sections: Trending, Top Rated, Latest Releases, Recommended (auth only).
+Each section displays a horizontally scrollable row of movie cards.
+Trending and Latest data is fetched from TMDB API and cached in MongoDB for 24 hours.
+
+FR-MOVIE-02 — Movie Detail Page
+Page displays: poster, title, release year, genres, overview, average rating, trailer embed, cast list, and user reviews.
+If authenticated, user's existing rating and review are pre-filled in the input controls.
+
+FR-MOVIE-03 — Search & Filter
+Search endpoint accepts a query string; results are fetched from TMDB API.
+Client-side filters (genre, minimum rating, release year) applied to the result set.
+Sort options: Popularity (default), Rating, Newest.
+
+4.3 Rating Module
+FR-RATE-01 — Submit / Update Rating
+Upsert operation: one rating per user per movie enforced at DB level (unique compound index).
+After any rating change, movie's averageRating and totalRatings fields are recalculated and saved.
+Non-authenticated requests return 401.
+
+FR-RATE-02 — Delete Rating
+User can remove their own rating; averageRating recalculates accordingly.
+If no ratings remain, averageRating resets to 0 and totalRatings to 0.
+
+4.4 Review Module
+FR-REV-01 — Create Review
+Fields: title (required, max 100 chars), reviewText (required, max 2000 chars).
+One review per user per movie enforced by DB constraint.
+
+FR-REV-02 — Edit / Delete Review
+Users may only edit or delete their own reviews.
+Admin may delete any review (requires admin role check in middleware).
+
+FR-REV-03 — Like a Review
+Each user may like a review once; a second request toggles the like off.
+Like count stored as an integer on the Review document.
+
+4.5 Watchlist Module
+FR-WATCH-01 — Add / Remove
+Watchlist entry stores userId, tmdbMovieId, title, poster, and status.
+Attempting to add an already-listed movie returns 409.
+
+FR-WATCH-02 — Update Status
+Status enum: want_to_watch | watching | watched.
+Status update does not alter other fields.
+
+4.6 Recommendation Module
+FR-REC-01 — Genre-Based Recommendations
+System identifies the top 2 genres from movies rated ≥ 4 stars by the user.
+TMDB API is queried for popular movies in those genres.
+Movies already rated by the user are excluded from results.
+Up to 20 recommendations are returned.
+
+4.7 Admin Module
+FR-ADMIN-01 — Dashboard Stats
+Returns aggregate counts: total users, total reviews, total ratings, most-rated movies (top 10).
+
+FR-ADMIN-02 — Content Moderation
+Admin can delete any review; action is logged (deletedAt, deletedBy) but not reversible via UI.
+Admin can set a user's banned field to true, which causes all subsequent JWT validations for that user to return 403.
+
+5. Database Schema
+5.1 Users Collection
+Indexes: email (unique).
+
+5.2 Movies Collection
+Indexes: tmdbId (unique).
+
+5.3 Ratings Collection
+Indexes: { userId, movieId } unique compound index.
+
+5.4 Reviews Collection
+Indexes: { userId, movieId } unique compound index; movieId for query performance.
+
+5.5 Watchlist Collection
+Indexes: { userId, tmdbId } unique compound index.
+
+6. API Specifications
+6.1 Base URL & Conventions
+Base URL: /api/v1
+All requests and responses use JSON (Content-Type: application/json).
+Protected routes require Authorization: Bearer <token> header.
+Successful creation returns HTTP 201. Other successes return HTTP 200.
+Validation errors return HTTP 422. Auth errors return 401 or 403.
+
+6.2 Authentication Endpoints
+
+6.3 Movie Endpoints
+
+6.4 Rating Endpoints
+
+6.5 Review Endpoints
+
+6.6 Watchlist Endpoints
+
+6.7 Admin Endpoints
+
+7. UI Wireframe Descriptions
+7.1 Homepage (Public)
+Sticky top navigation bar: logo (left), search input (center), Login / Register buttons (right). If authenticated, avatar + Logout replace auth buttons.
+Hero banner: full-width featured movie poster with title overlay and a 'View Details' CTA button.
+Section row — Trending Movies: horizontal scrollable grid of movie cards. Each card shows poster thumbnail, title, release year, and average star rating badge.
+Section row — Top Rated Movies: same card layout as Trending.
+Section row — Latest Releases: same card layout.
+Section row — Recommended For You: only visible when authenticated. Shows up to 10 cards.
+Footer: copyright text, TMDB attribution link.
+
+7.2 Movie Detail Page
+Left column (35%): large poster image.
+Right column (65%): title, release year, genres as pill badges, average star rating (numeric + star icons), total rating count, overview paragraph.
+Below the two-column header: embedded YouTube trailer (if TMDB provides a key), cast list as horizontal avatar + name row.
+Rating widget: 5 interactive star icons. Shows current user rating if authenticated; clicking a different star sends an update. Shows disabled state for guests.
+Review form (authenticated only): title input, textarea, submit button. Pre-filled if the user has an existing review.
+Review list: each review card shows user name, avatar, review title, text, date, like count + like button, and edit/delete buttons for the author.
+
+7.3 Search Results Page
+Search bar at top pre-filled with the query.
+Left sidebar: filter panel with Genre multi-select checkboxes, Minimum Rating slider (1–5), Release Year range inputs, and Sort By dropdown.
+Main area: responsive grid of movie cards (same design as homepage). Shows result count.
+If no results: illustration and 'No movies found. Try different filters.' message.
+
+7.4 User Dashboard (Authenticated)
+Stats row: 4 metric cards — Ratings Given, Reviews Written, Watchlist Count, Favourite Genre.
+Recently Rated section: horizontal list of the last 5 rated movies with star overlays.
+Quick links: View Watchlist, View Recommendations.
+
+7.5 Watchlist Page
+Tab bar: All | Want to Watch | Watching | Watched.
+Grid of watchlist cards: poster thumbnail, title, current status badge, status dropdown selector, Remove button.
+
+7.6 Admin Dashboard
+Stat cards row: Total Users, Total Reviews, Total Ratings, Most Rated Movie.
+Users table: paginated, columns — Name, Email, Joined, Status (Active / Banned), Ban/Unban toggle button.
+Reviews table: paginated, columns — Movie, Author, Preview, Date, Delete button (with confirmation modal).
+
+8. Non-Functional Requirements
+8.1 Performance
+Homepage must load within 3 seconds on a standard broadband connection.
+TMDB responses are cached in MongoDB for 24 hours to avoid repeated API calls and respect rate limits.
+MongoDB indexes are defined on all foreign key and frequently queried fields.
+
+8.2 Security
+Passwords are never stored in plaintext. bcrypt with minimum 10 salt rounds.
+JWT secret is stored in an environment variable; never hardcoded.
+All protected API routes validate the Bearer token before executing any logic.
+Admin routes additionally check the role field on the decoded token.
+Banned users receive 403 on every authenticated request.
+CORS configured to allow only the known frontend origin in production.
+Request body size limited to 10 KB via express middleware to prevent payload attacks.
+
+8.3 Usability
+Responsive layout supporting screen widths from 375 px (mobile) to 1440 px (desktop).
+All interactive elements have visible focus states for keyboard navigation.
+Form validation errors displayed inline below each field.
+
+8.4 Maintainability
+Backend follows MVC pattern: controllers, models, routes, middleware in separate directories.
+Frontend organises code into pages/, components/, hooks/, services/, and context/.
+API base URL and TMDB key configured via .env files; no secrets in source code.
+
+9. Development Phases
+Phase 1 — Project Setup & Auth (Days 1–3)
+Initialise Node/Express backend with project structure, ESLint, and .env config.
+Connect to MongoDB Atlas; define User model and Mongoose connection.
+Implement registration, login, JWT middleware, and profile endpoints.
+Initialise React frontend with Vite, React Router, Tailwind CSS.
+Build AuthContext, login page, register page, and protected route wrapper.
+Acceptance milestone: a user can register, log in, and the protected route redirects guests.
+
+Phase 2 — Movie Browsing & TMDB Integration (Days 4–6)
+Create TMDB service module (fetch trending, top-rated, latest, search, detail).
+Define Movie model; implement caching logic (check cachedAt, refresh if >24 h).
+Build homepage with four section rows.
+Build Movie Detail page (poster, overview, trailer embed, cast).
+Build Search Results page with filter sidebar.
+Acceptance milestone: a guest can browse, search, and view movie details.
+
+Phase 3 — Ratings & Reviews (Days 7–9)
+Define Rating model with unique compound index; implement upsert and delete endpoints.
+Add post-save hook or service function to recalculate averageRating on Movie document.
+Integrate star-rating widget into Movie Detail page.
+Define Review model; implement CRUD and like-toggle endpoints.
+Render review form and review list on Movie Detail page.
+Acceptance milestone: authenticated user can rate and review a movie; average rating updates.
+
+Phase 4 — Watchlist & Recommendations (Days 10–12)
+Define Watchlist model; implement add, list, update status, and delete endpoints.
+Build Watchlist page with tabbed status views.
+Implement recommendation endpoint (derive top genres, query TMDB, exclude rated movies).
+Add Recommended For You section to homepage for authenticated users.
+Acceptance milestone: watchlist CRUD works; recommendations section renders relevant movies.
+
+Phase 5 — Dashboards & Admin (Days 13–15)
+Build User Dashboard page with stats cards and recently rated list.
+Implement admin middleware (role check); build admin stats endpoint.
+Build Admin Dashboard page: stats, users table with ban toggle, reviews table with delete.
+Acceptance milestone: user dashboard displays correct stats; admin can ban a user and delete any review.
+
+Phase 6 — Polish, Testing & Deployment (Days 16–21)
+Responsive design audit across mobile, tablet, and desktop breakpoints.
+End-to-end manual test of all user stories against acceptance criteria.
+Fix bugs, improve loading states and error messages.
+Set up production .env; deploy backend (e.g., Render) and frontend (e.g., Vercel).
+Final smoke test on production URL.
+
+10. Acceptance Criteria
+10.1 Authentication
+
+10.2 Ratings
+
+10.3 Reviews
+
+10.4 Watchlist
+
+10.5 Recommendations
+
+10.6 Admin
+
+11. Out of Scope
+The following features are explicitly excluded from this version to keep the project achievable for a single developer:
+Real-time notifications or WebSocket-based features.
+Email verification or password reset via email.
+Payment gateways or subscription tiers.
+Microservices or message queue architecture.
+AI-generated content, sentiment analysis, or ML-based recommendations beyond genre matching.
+Social features: following users, activity feeds, or direct messaging.
+Mobile native apps (iOS / Android).
+Automated CI/CD pipelines (basic manual deployment is sufficient).
+Unit or integration test suites (manual testing via acceptance criteria is the baseline).
+
+These features may be added in future versions after the core platform is stable.

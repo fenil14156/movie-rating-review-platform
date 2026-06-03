@@ -1,0 +1,479 @@
+[
+  {
+    "tmdbId": 111611,
+    "title": "The Shawshank Redemption",
+    "poster": "/posters/111611.jpg",
+    "releaseDate": "1994-09-23",
+    "genres": [
+      "Drama"
+    ],
+    "overview": "Two imprisoned men bond over years, finding solace and eventual redemption through acts of common decency.",
+    "voteAverage": 9.3,
+    "sections": [
+      "trending",
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 68646,
+    "title": "The Godfather",
+    "poster": "/posters/68646.jpg",
+    "releaseDate": "1972-03-24",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "overview": "The aging patriarch of an organized crime dynasty transfers control to his reluctant son.",
+    "voteAverage": 9.2,
+    "sections": [
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 71562,
+    "title": "The Dark Knight",
+    "poster": "/posters/71562.jpg",
+    "releaseDate": "2008-07-18",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "overview": "Batman must accept one of the greatest psychological tests to fight the injustice brought by the Joker.",
+    "voteAverage": 9,
+    "sections": [
+      "trending",
+      "topRated",
+      "latest"
+    ]
+  },
+  {
+    "tmdbId": 468569,
+    "title": "Inception",
+    "poster": "/posters/468569.jpg",
+    "releaseDate": "2010-07-16",
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "overview": "A thief who steals corporate secrets through dream-sharing technology is offered a chance at redemption.",
+    "voteAverage": 8.8,
+    "sections": [
+      "trending",
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 1375666,
+    "title": "Interstellar",
+    "poster": "/posters/1375666.svg",
+    "releaseDate": "2014-11-07",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Science Fiction"
+    ],
+    "overview": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+    "voteAverage": 8.7,
+    "sections": [
+      "trending",
+      "latest"
+    ]
+  },
+  {
+    "tmdbId": 1330933,
+    "title": "The Matrix",
+    "poster": "/posters/1330933.svg",
+    "releaseDate": "1999-03-31",
+    "genres": [
+      "Action",
+      "Science Fiction"
+    ],
+    "overview": "A computer hacker learns about the true nature of reality and his role in the war against its controllers.",
+    "voteAverage": 8.7,
+    "sections": [
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 1090912,
+    "title": "Pulp Fiction",
+    "poster": "/posters/1090912.jpg",
+    "releaseDate": "1994-10-14",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "overview": "The lives of two mob hitmen, a boxer, and others intertwine in four tales of violence and redemption.",
+    "voteAverage": 8.9,
+    "sections": [
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 1090523,
+    "title": "Forrest Gump",
+    "poster": "/posters/1090523.svg",
+    "releaseDate": "1994-07-06",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "overview": "The presidencies of Kennedy and Johnson unfold through the perspective of an Alabama man with a kind heart.",
+    "voteAverage": 8.8,
+    "sections": [
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 120737,
+    "title": "Gladiator",
+    "poster": "/posters/120737.svg",
+    "releaseDate": "2000-05-05",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "overview": "A former Roman General sets out to exact vengeance against the corrupt emperor who murdered his family.",
+    "voteAverage": 8.5,
+    "sections": [
+      "trending"
+    ]
+  },
+  {
+    "tmdbId": 812248,
+    "title": "The Lord of the Rings: The Return of the King",
+    "poster": "/posters/812248.svg",
+    "releaseDate": "2003-12-17",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ],
+    "overview": "Gandalf and Aragorn lead the World of Men against Sauron's army to draw his gaze from Frodo and Sam.",
+    "voteAverage": 8.9,
+    "sections": [
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 167260,
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "poster": "/posters/167260.svg",
+    "releaseDate": "2001-12-19",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ],
+    "overview": "A meek Hobbit and eight companions set out on a journey to destroy the One Ring and the Dark Lord Sauron.",
+    "voteAverage": 8.8,
+    "sections": [
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 1130887,
+    "title": "Se7en",
+    "poster": "/posters/1130887.svg",
+    "releaseDate": "1995-09-22",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "overview": "Two detectives hunt a serial killer who uses the seven deadly sins as his motives.",
+    "voteAverage": 8.6,
+    "sections": [
+      "trending"
+    ]
+  },
+  {
+    "tmdbId": 804824,
+    "title": "Schindler's List",
+    "poster": "/posters/804824.svg",
+    "releaseDate": "1993-12-15",
+    "genres": [
+      "Biography",
+      "Drama",
+      "History"
+    ],
+    "overview": "In German-occupied Poland during World War II, industrialist Oskar Schindler gradually becomes concerned for his Jewish workforce.",
+    "voteAverage": 9,
+    "sections": [
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 1160419,
+    "title": "Fight Club",
+    "poster": "/posters/1160419.svg",
+    "releaseDate": "1999-10-15",
+    "genres": [
+      "Drama"
+    ],
+    "overview": "An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into much more.",
+    "voteAverage": 8.8,
+    "sections": [
+      "trending"
+    ]
+  },
+  {
+    "tmdbId": 258687,
+    "title": "The Silence of the Lambs",
+    "poster": "/posters/258687.svg",
+    "releaseDate": "1991-02-14",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "overview": "A young F.B.I. cadet must receive the help of an incarcerated cannibal killer to catch another serial killer.",
+    "voteAverage": 8.6,
+    "sections": [
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 1856101,
+    "title": "Dune: Part Two",
+    "poster": "/posters/1856101.jpg",
+    "releaseDate": "2024-03-01",
+    "genres": [
+      "Adventure",
+      "Science Fiction"
+    ],
+    "overview": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
+    "voteAverage": 8.5,
+    "sections": [
+      "trending",
+      "latest"
+    ]
+  },
+  {
+    "tmdbId": 1285016,
+    "title": "Oppenheimer",
+    "poster": "/posters/1285016.svg",
+    "releaseDate": "2023-07-21",
+    "genres": [
+      "Biography",
+      "Drama",
+      "History"
+    ],
+    "overview": "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+    "voteAverage": 8.3,
+    "sections": [
+      "trending",
+      "latest"
+    ]
+  },
+  {
+    "tmdbId": 671817,
+    "title": "Barbie",
+    "poster": "/posters/671817.jpg",
+    "releaseDate": "2023-07-21",
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+    ],
+    "overview": "Barbie suffers a crisis that leads her to question her world and her existence.",
+    "voteAverage": 7,
+    "sections": [
+      "latest"
+    ]
+  },
+  {
+    "tmdbId": 1630021,
+    "title": "Killers of the Flower Moon",
+    "poster": "/posters/1630021.svg",
+    "releaseDate": "2023-10-20",
+    "genres": [
+      "Crime",
+      "Drama",
+      "History"
+    ],
+    "overview": "Members of the Osage tribe are murdered under mysterious circumstances in 1920s Oklahoma.",
+    "voteAverage": 7.7,
+    "sections": [
+      "latest"
+    ]
+  },
+  {
+    "tmdbId": 18256888,
+    "title": "Poor Things",
+    "poster": "/posters/18256888.svg",
+    "releaseDate": "2023-12-08",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "overview": "The incredible tale of the fantastical evolution of Bella Baxter, brought back to life by a brilliant scientist.",
+    "voteAverage": 7.9,
+    "sections": [
+      "latest"
+    ]
+  },
+  {
+    "tmdbId": 18256808,
+    "title": "The Batman",
+    "poster": "/posters/18256808.svg",
+    "releaseDate": "2022-03-04",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "overview": "When a sadistic serial killer begins murdering key political figures in Gotham, Batman investigates corruption.",
+    "voteAverage": 7.8,
+    "sections": [
+      "trending",
+      "latest"
+    ]
+  },
+  {
+    "tmdbId": 1431045,
+    "title": "Top Gun: Maverick",
+    "poster": "/posters/1431045.svg",
+    "releaseDate": "2022-05-27",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "overview": "After thirty years, Maverick is still pushing the envelope as a top naval aviator training a new generation.",
+    "voteAverage": 8.3,
+    "sections": [
+      "trending"
+    ]
+  },
+  {
+    "tmdbId": 15325088,
+    "title": "Everything Everywhere All at Once",
+    "poster": "/posters/15325088.svg",
+    "releaseDate": "2022-03-25",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "overview": "A middle-aged Chinese immigrant is swept up in an insane adventure in which she alone can save existence.",
+    "voteAverage": 7.9,
+    "sections": [
+      "latest"
+    ]
+  },
+  {
+    "tmdbId": 1345836,
+    "title": "Parasite",
+    "poster": "/posters/1345836.svg",
+    "releaseDate": "2019-11-08",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Thriller"
+    ],
+    "overview": "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+    "voteAverage": 8.5,
+    "sections": [
+      "trending",
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 374720,
+    "title": "Spirited Away",
+    "poster": "/posters/374720.svg",
+    "releaseDate": "2001-07-20",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "overview": "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods and spirits.",
+    "voteAverage": 8.6,
+    "sections": [
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 15398776,
+    "title": "Spider-Man: Across the Spider-Verse",
+    "poster": "/posters/15398776.svg",
+    "releaseDate": "2023-06-02",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "overview": "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People charged with protecting its very existence.",
+    "voteAverage": 8.6,
+    "sections": [
+      "trending",
+      "latest"
+    ]
+  },
+  {
+    "tmdbId": 15365084,
+    "title": "Avatar: The Way of Water",
+    "poster": "/posters/15365084.svg",
+    "releaseDate": "2022-12-16",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "overview": "Jake Sully and Ney'tiri have formed a family and are doing everything to stay together when an old threat returns.",
+    "voteAverage": 7.6,
+    "sections": [
+      "latest"
+    ]
+  },
+  {
+    "tmdbId": 1220919,
+    "title": "Whiplash",
+    "poster": "/posters/1220919.svg",
+    "releaseDate": "2014-10-10",
+    "genres": [
+      "Drama",
+      "Music"
+    ],
+    "overview": "A promising young drummer enrolls at a cut-throat music conservatory where his dreams are mentored by an instructor who will stop at nothing.",
+    "voteAverage": 8.5,
+    "sections": [
+      "trending"
+    ]
+  },
+  {
+    "tmdbId": 15398784,
+    "title": "La La Land",
+    "poster": "/posters/15398784.svg",
+    "releaseDate": "2016-12-09",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "overview": "While navigating their careers in Los Angeles, a pianist and an actress fall in love while attempting to reconcile their aspirations.",
+    "voteAverage": 8,
+    "sections": [
+      "topRated"
+    ]
+  },
+  {
+    "tmdbId": 15358810,
+    "title": "Get Out",
+    "poster": "/posters/15358810.svg",
+    "releaseDate": "2017-02-24",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "overview": "A young African-American visits his white girlfriend's parents for the weekend, where his uneasiness about their reception turns into terror.",
+    "voteAverage": 7.7,
+    "sections": [
+      "trending"
+    ]
+  }
+]
